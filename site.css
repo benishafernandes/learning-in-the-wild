@@ -75,7 +75,7 @@ th{color:#2e452f;font-weight:600;border-top:var(--line)}
 .authors{font-weight:500}
 .authors span+span{border-left:1px solid #c6c4b7;padding-left:56px}
 
-:root{--edge:max(6.5vw,(100vw - 1160px)/2);--gap:clamp(30px,4.5vw,64px);--title:clamp(48px,6.25vw,84px);--section:clamp(32px,3.2vw,44px);--sub:clamp(26px,2.35vw,32px);--body:clamp(18px,1.55vw,21px);--small:clamp(15px,1.26vw,17px);--space:clamp(32px,4vw,56px)}
+:root{--edge:max(6.5vw,(100vw - 1160px)/2);--gap:clamp(30px,4.5vw,64px);--title:clamp(48px,6.25vw,84px);--section:clamp(32px,3.2vw,44px);--sub:clamp(26px,2.35vw,32px);--body:clamp(16px,1.42vw,18px);--small:clamp(15px,1.26vw,17px);--space:clamp(32px,4vw,56px)}
 body{overflow-wrap:break-word}
 a,button{color:inherit;font:inherit}
 button{cursor:pointer;border:none;padding:0;background:none;text-align:left}
@@ -217,3 +217,46 @@ dialog p{padding:12px 20px}
 h3.theme{font-size:var(--section);margin-bottom:28px}
 @media(max-width:500px){.pin{width:29px}.station-tools{flex-wrap:wrap;gap:0}}
 @media print{.pin,.station-tools{display:none}}
+
+/* Introduction byline */
+.p0+main .credits{margin:0;padding:36px 0 0;box-shadow:none;clip-path:none;background:none;text-align:center;border-top:var(--line)!important}
+.p0+main .credits h3{color:#705331;font:500 13px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.17em;margin:0 0 14px}
+.p0+main .authors{display:flex;align-items:center;justify-content:center;font:normal clamp(19px,2.03vw,28px)/1.4 var(--serif);letter-spacing:-.025em;gap:1.6vw}
+.p0+main .authors span{border:0;padding:0;white-space:nowrap}
+@media(min-width:881px){.p0+main .authors span+span::before{content:"·";color:#9e8055;margin-right:1.6vw}}
+@media(max-width:880px){.p0+main .authors{display:grid;grid-template-columns:auto auto;gap:5px 24px}}
+@media(max-width:470px){.p0+main .authors{grid-template-columns:auto}}
+
+/* Desktop reading scale matches the wide layout viewed at 75%.
+   Keep mobile navigation, tablet layouts and the full-size viewer unscaled. */
+@media screen and (min-width:1021px) {
+ :root{--edge:max(6.5vw,(100vw - 870px)/2);--space:42px;--gap:48px;--title:63px;--sub:24px;--section:33px;--body:15.75px;--small:12.75px;--label:10px}
+ .hero{height:min(38vw,405px)}
+ .hero.p0{height:min(41vw,427.5px)}
+ header{height:114px}
+ .brand{font-size:24px;letter-spacing:-1.24px}
+ .title{bottom:63px}
+ nav{gap:min(2.1vw,24px)}
+ .lens{font-size:24px}
+ h2{margin-bottom:21px}
+ h3{margin-bottom:15px}
+ p+p,p+ul,ul+p{margin-top:15px}
+ p+h2,p+h3,.duo+h3,ul+h3{margin-top:30px}
+ .row img{max-height:360px}
+ .p0+main .row img{height:321px}
+ .reverse figure img{height:424px}
+ .building img{height:360px}
+ .obs img{height:245px}
+ .memo .claim{padding:30px 0}
+ .memo img,video{max-height:465px}
+ .memo figure,.memo .photos{margin-block:26px}
+ .memo .photos figure{margin:0}
+ .memo .caption+figure{margin-top:10px}
+ .memo figure+.caption{margin-top:-14px}
+ .memo .station-photo img{max-height:none}
+ .p0+main .credits{padding-top:27px}
+ .p0+main .authors{font-size:21px;gap:min(1.6vw,20px)}
+ .p0+main .authors span+span::before{margin-right:min(1.6vw,20px)}
+ .p0+main .credits h3{font-size:12px;margin-bottom:11px}
+ footer{padding:27px 0}
+}
